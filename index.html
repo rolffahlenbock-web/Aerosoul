@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A€roSoul – Aerophone &amp; Piano | Live-Duo</title>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --bg-card: #15181e;
+      --text: #f0f2f5;
+      --text-muted: #9aa3b2;
+      --accent: #d4b483;
+      --border: #262b35;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(13, 15, 18, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(13, 15, 18, 0.28), rgba(13, 15, 18, 0.84)),
+        url("hero.jpg") center center / contain no-repeat,
+        radial-gradient(circle at top center, #1e2430 0%, #0d0f12 72%);
+    }
+
+    .hero-img {
+      display: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Hochformat: Bild komplett und unverdeckt unter dem Header zeigen */
+    @media (orientation: portrait) {
+      .hero {
+        min-height: auto;
+        display: block;
+        padding: 4.5rem 0 2.5rem;
+        background: linear-gradient(to bottom, #0d0f12 0%, #12161d 55%, #0d0f12 100%);
+      }
+
+      .hero-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-content {
+        margin: 1.75rem auto 0;
+        padding: 0 1.5rem;
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0d0f12;
+      margin-right: 0.75rem;
+    }
+
+    .btn-primary:hover {
+      background-color: #e2c598;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Two-click YouTube wrapper */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      margin-top: 1.5rem;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-consent {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at center, #1b2029 0%, #101318 100%);
+    }
+
+    .video-consent p {
+      max-width: 480px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .video-consent strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    /* SoundCloud wrapper */
+    .sc-heading {
+      margin-top: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .sc-box {
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .sc-consent {
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .sc-consent strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .sc-consent p {
+      max-width: 480px;
+      margin: 0 auto 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .audio-note {
+      margin-top: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .audio-note a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .audio-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Events / Occasions */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-mail {
+      display: inline-block;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .contact-mail:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer & Legal */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .legal-box {
+      max-width: 720px;
+      margin: 1rem auto 0;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .legal-box summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      text-align: center;
+      list-style: none;
+    }
+
+    .legal-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .legal-content {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .legal-content h4 {
+      color: var(--text);
+      font-size: 0.92rem;
+      margin: 1rem 0 0.25rem;
+    }
+
+    .legal-content h4:first-child {
+      margin-top: 0;
+    }
+
+    .legal-content a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .legal-content a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        margin: 0 0 0.75rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo">A<span>€</span>roSoul</a>
+      <nav>
+        <a href="#ueber-uns">Besetzung</a>
+        <a href="#hoerproben">Hörproben</a>
+        <a href="#anlaesse">Anlässe</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="hero.jpg" alt="A€roSoul – Live-Duo mit Aerophone und Flügel" class="hero-img" />
+    <div class="hero-content">
+      <h1>A<span>€</span>roSoul</h1>
+      <p class="subtitle">Live-Duo mit Roland Aerophone &amp; Flügel – stilvolle Live-Musik für Veranstaltungen, Konzerte und besondere Anlässe.</p>
+      <a href="#hoerproben" class="btn btn-primary">Live-Demo ansehen</a>
+      <a href="#kontakt" class="btn btn-secondary">Anfrage senden</a>
+    </div>
+  </section>
+
+  <section id="ueber-uns">
+    <h2 class="section-title">Die Besetzung</h2>
+    <p>
+      <strong>A€roSoul</strong> verbindet die Ausdruckskraft eines akustischen Klaviers mit der klanglichen Vielseitigkeit des Roland Aerophone. Das Ergebnis ist ein reduzierter, warmer und dennoch überraschend farbiger Live-Sound, der sich mühelos an Raumgröße und Anlass anpasst – von dezenter Hintergrundmusik bis zum konzertanten Mittelpunkt.
+    </p>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Rolf Fahlenbock</h3>
+        <p>Roland Aerophone – von warmen Saxophon- und Flötenklängen bis zu ausdrucksstarken Solo-Passagen.</p>
+      </div>
+      <div class="card">
+        <h3>Stefanie Bias</h3>
+        <p>Piano / Flügel – feinfühlige Begleitung, klare Arrangements und tragendes musikalisches Fundament.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hoerproben">
+    <h2 class="section-title">Hörproben &amp; Video</h2>
+    <p>Erster Eindruck unseres Live-Programms – <em>Your Song</em> von Elton John:</p>
+
+    <div class="video-wrapper" id="yt-container">
+      <div class="video-consent" id="yt-consent">
+        <strong>YouTube-Video: Your Song (Live-Demo)</strong>
+        <p>
+          Zum Schutz Ihrer Privatsphäre wird dieses Video erst nach einem Klick auf den Button über <code>youtube-nocookie.com</code> geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="loadVideo()" style="margin-right: 0;">
+          Video laden (YouTube)
+        </button>
+      </div>
+    </div>
+
+    <h3 class="sc-heading">Weitere Audio-Demos (SoundCloud)</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      Stöbern Sie direkt durch unsere Aufnahmen auf SoundCloud:
+    </p>
+
+    <div id="sc-container" class="sc-box">
+      <div id="sc-consent" class="sc-consent">
+        <strong>SoundCloud-Player laden</strong>
+        <p>
+          Zum Schutz Ihrer Privatsphäre wird der SoundCloud-Player erst nach einem Klick geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an SoundCloud übertragen werden.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="loadSoundCloud()" style="margin-right: 0;">
+          Audio-Demos laden (SoundCloud)
+        </button>
+      </div>
+    </div>
+
+    <p class="audio-note">
+      Direktlink zum Profil:
+      <a href="https://soundcloud.com/a_rosoul" target="_blank" rel="noopener noreferrer">soundcloud.com/a_rosoul</a>
+    </p>
+  </section>
+
+  <section id="anlaesse">
+    <h2 class="section-title">Für welche Anlässe?</h2>
+    <p>
+      Ob im kleinen Rahmen oder auf einer Veranstaltungsbühne – wir stimmen Lautstärke, Besetzung und Programm individuell auf Ihre Feier oder Ihr Event ab.
+    </p>
+    <div class="tag-list">
+      <span class="tag">Kulturveranstaltungen &amp; Konzerte</span>
+      <span class="tag">Empfänge &amp; Vernissagen</span>
+      <span class="tag">Hochzeiten &amp; Trauungen</span>
+      <span class="tag">Familienfeiern &amp; Jubiläen</span>
+      <span class="tag">Firmenevents</span>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2 class="section-title">Buchung &amp; Kontakt</h2>
+    <div class="contact-box">
+      <p>Sie planen eine Veranstaltung und möchten unverbindlich anfragen, ob Ihr Wunschtermin noch frei ist?</p>
+      <a class="contact-mail" href="mailto:aerosoulband@gmx.de">aerosoulband@gmx.de</a>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">
+        Einsatzgebiet: Bergisches Land / NRW und nach Absprache darüber hinaus.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 A€roSoul – Rolf Fahlenbock &amp; Stefanie Bias</p>
+
+    <details class="legal-box" id="impressum">
+      <summary>Impressum</summary>
+      <div class="legal-content">
+        <h4>Angaben gemäß § 5 DDG</h4>
+        <p>
+          Rolf Fahlenbock<br />
+          Lenneper Str. 6<br />
+          51688 Wipperfürth<br />
+          Deutschland
+        </p>
+
+        <h4>Kontakt</h4>
+        <p>
+          E-Mail: <a href="mailto:aerosoulband@gmx.de">aerosoulband@gmx.de</a>
+        </p>
+
+        <h4>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h4>
+        <p>
+          Rolf Fahlenbock<br />
+          Lenneper Str. 6<br />
+          51688 Wipperfürth
+        </p>
+
+        <h4>Haftung für Inhalte &amp; Links</h4>
+        <p>
+          Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links (z.&nbsp;B. YouTube, SoundCloud). Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+        </p>
+      </div>
+    </details>
+
+    <details class="legal-box" id="datenschutz">
+      <summary>Datenschutzerklärung</summary>
+      <div class="legal-content">
+        <h4>1. Allgemeine Hinweise</h4>
+        <p>
+          Diese Website dient ausschließlich der Information über das Musikduo A€roSoul. Es werden keine eigenen Tracking-Cookies oder Analyse-Tools eingesetzt.
+        </p>
+
+        <h4>2. Hosting &amp; Server-Logfiles</h4>
+        <p>
+          Beim Aufruf dieser Website erhebt der Hosting-Anbieter automatisch technisch notwendige Daten (z.&nbsp;B. IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp), um den sicheren Betrieb der Seite zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+
+        <h4>3. Kontaktaufnahme per E-Mail</h4>
+        <p>
+          Wenn Sie uns per E-Mail (aerosoulband@gmx.de) kontaktieren, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten zwecks Bearbeitung Ihrer Anfrage gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
+        </p>
+
+        <h4>4. Eingebettete YouTube-Videos (Zwei-Klick-Lösung)</h4>
+        <p>
+          Auf unserer Website ist ein Video der Plattform YouTube eingebunden. Um Ihre Daten zu schützen, nutzen wir eine Zwei-Klick-Lösung: Erst wenn Sie aktiv auf „Video laden (YouTube)“ klicken, wird eine Verbindung zu den Servern von Google/YouTube (<code>youtube-nocookie.com</code>) hergestellt. Dabei wird u.&nbsp;a. Ihre IP-Adresse übermittelt.
+        </p>
+
+        <h4>5. Eingebetteter SoundCloud-Player (Zwei-Klick-Lösung)</h4>
+        <p>
+          Auf dieser Website sind Audio-Demos über SoundCloud eingebunden. Erst wenn Sie aktiv auf „Audio-Demos laden (SoundCloud)“ klicken, wird eine Verbindung zu den Servern von SoundCloud hergestellt und der Player geladen. Dabei wird u.&nbsp;a. Ihre IP-Adresse an SoundCloud übermittelt.
+        </p>
+
+        <h4>6. Ihre Rechte</h4>
+        <p>
+          Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer gespeicherten personenbezogenen Daten. Wenden Sie sich hierzu einfach an die oben genannte E-Mail-Adresse.
+        </p>
+      </div>
+    </details>
+  </footer>
+
+  <script>
+    function loadVideo() {
+      var container = document.getElementById('yt-container');
+      container.innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/pTMzfHBVNik?autoplay=1" ' +
+        'title="A€roSoul – Your Song (Elton John)" ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+        'allowfullscreen></iframe>';
+    }
+
+    function loadSoundCloud() {
+      var container = document.getElementById('sc-container');
+      container.innerHTML =
+        '<iframe width="100%" height="350" scrolling="no" frameborder="no" allow="autoplay" ' +
+        'src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/a_rosoul&color=%23d4b483&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>';
+    }
+  </script>
+
+</body>
+</html>
