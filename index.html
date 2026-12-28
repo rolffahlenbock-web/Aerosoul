@@ -38,7 +38,7 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(13, 15, 18, 0.88);
+      background: rgba(13, 15, 18, 0.85);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -78,28 +78,19 @@
 
     /* Hero */
     .hero {
-      position: relative;
       min-height: 92vh;
-      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 6rem 1.5rem 4rem;
-      overflow: hidden;
       background:
-        linear-gradient(to bottom, rgba(13, 15, 18, 0.28), rgba(13, 15, 18, 0.84)),
-        url("hero.jpg") center center / contain no-repeat,
-        radial-gradient(circle at top center, #1e2430 0%, #0d0f12 72%);
-    }
-
-    .hero-img {
-      display: none;
+        linear-gradient(to bottom, rgba(13, 15, 18, 0.55), rgba(13, 15, 18, 0.96)),
+        url("hero.jpg") center / cover no-repeat,
+        radial-gradient(circle at top center, #1e2430 0%, #0d0f12 70%);
     }
 
     .hero-content {
-      position: relative;
-      z-index: 2;
       max-width: 720px;
     }
 
@@ -108,7 +99,6 @@
       font-weight: 700;
       letter-spacing: 0.03em;
       margin-bottom: 0.75rem;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
     }
 
     .hero h1 span {
@@ -119,30 +109,6 @@
       font-size: clamp(1.1rem, 2.2vw, 1.4rem);
       color: var(--text-muted);
       margin-bottom: 2.25rem;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
-    }
-
-    /* Hochformat: Bild komplett und unverdeckt unter dem Header zeigen */
-    @media (orientation: portrait) {
-      .hero {
-        min-height: auto;
-        display: block;
-        padding: 4.5rem 0 2.5rem;
-        background: linear-gradient(to bottom, #0d0f12 0%, #12161d 55%, #0d0f12 100%);
-      }
-
-      .hero-img {
-        display: block;
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .hero-content {
-        margin: 1.75rem auto 0;
-        padding: 0 1.5rem;
-      }
     }
 
     .btn {
@@ -440,8 +406,7 @@
     </div>
   </header>
 
-  <section class="hero">
-    <img src="hero.jpg" alt="A€roSoul – Live-Duo mit Aerophone und Flügel" class="hero-img" />
+  <section class="hero" style="max-width: none; padding-left: 1.5rem; padding-right: 1.5rem;">
     <div class="hero-content">
       <h1>A<span>€</span>roSoul</h1>
       <p class="subtitle">Live-Duo mit Roland Aerophone &amp; Flügel – stilvolle Live-Musik für Veranstaltungen, Konzerte und besondere Anlässe.</p>
@@ -477,7 +442,21 @@
         <p>
           Zum Schutz Ihrer Privatsphäre wird dieses Video erst nach einem Klick auf den Button über <code>youtube-nocookie.com</code> geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.
         </p>
-        <button type="button" class="btn btn-primary" onclick="loadVideo()" style="margin-right: 0;">
+        <button type="button" class="btn btn-primary" onclick="loadVideo('yt-container', 'pTMzfHBVNik', 'A€roSoul – Your Song (Elton John)')" style="margin-right: 0;">
+          Video laden (YouTube)
+        </button>
+      </div>
+    </div>
+
+    <p style="margin-top: 2.5rem;">Außerdem im Video – <em>Living for the City</em>:</p>
+
+    <div class="video-wrapper" id="yt-container-2">
+      <div class="video-consent">
+        <strong>YouTube-Video: Living for the City</strong>
+        <p>
+          Zum Schutz Ihrer Privatsphäre wird dieses Video erst nach einem Klick auf den Button über <code>youtube-nocookie.com</code> geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="loadVideo('yt-container-2', 'kmQpYo1wPpo', 'A€roSoul – Living for the City')" style="margin-right: 0;">
           Video laden (YouTube)
         </button>
       </div>
@@ -584,7 +563,7 @@
 
         <h4>4. Eingebettete YouTube-Videos (Zwei-Klick-Lösung)</h4>
         <p>
-          Auf unserer Website ist ein Video der Plattform YouTube eingebunden. Um Ihre Daten zu schützen, nutzen wir eine Zwei-Klick-Lösung: Erst wenn Sie aktiv auf „Video laden (YouTube)“ klicken, wird eine Verbindung zu den Servern von Google/YouTube (<code>youtube-nocookie.com</code>) hergestellt. Dabei wird u.&nbsp;a. Ihre IP-Adresse übermittelt.
+          Auf unserer Website sind Videos der Plattform YouTube eingebunden. Um Ihre Daten zu schützen, nutzen wir eine Zwei-Klick-Lösung: Erst wenn Sie aktiv auf „Video laden (YouTube)“ klicken, wird eine Verbindung zu den Servern von Google/YouTube (<code>youtube-nocookie.com</code>) hergestellt. Dabei wird u.&nbsp;a. Ihre IP-Adresse übermittelt.
         </p>
 
         <h4>5. Eingebetteter SoundCloud-Player (Zwei-Klick-Lösung)</h4>
@@ -601,11 +580,11 @@
   </footer>
 
   <script>
-    function loadVideo() {
-      var container = document.getElementById('yt-container');
+    function loadVideo(containerId, videoId, title) {
+      var container = document.getElementById(containerId);
       container.innerHTML =
-        '<iframe src="https://www.youtube-nocookie.com/embed/pTMzfHBVNik?autoplay=1" ' +
-        'title="A€roSoul – Your Song (Elton John)" ' +
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1" ' +
+        'title="' + title + '" ' +
         'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
         'allowfullscreen></iframe>';
     }
