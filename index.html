@@ -390,6 +390,9 @@
         margin: 0 0 0.75rem 0;
       }
     }
+    .video-thumb { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+    .video-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .video-note { font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem; }
   </style>
 </head>
 <body>
@@ -427,7 +430,7 @@
       </div>
       <div class="card">
         <h3>Stefanie Bias</h3>
-        <p>Piano / Flügel – feinfühlige Begleitung, klare Arrangements und tragendes musikalisches Fundament.</p>
+        <p>Piano / Flügel – feinfühlige Begleitung, klare Arrangements und tragendes musikalisches Fundament. Ist am Auftrittsort kein Flügel oder Klavier vorhanden, kommt ein Keyboard zum Einsatz.</p>
       </div>
     </div>
   </section>
@@ -437,44 +440,29 @@
     <p>Erster Eindruck unseres Live-Programms – <em>Your Song</em> von Elton John:</p>
 
     <div class="video-wrapper" id="yt-container">
-      <div class="video-consent" id="yt-consent">
-        <strong>YouTube-Video: Your Song (Live-Demo)</strong>
-        <p>
-          Zum Schutz Ihrer Privatsphäre wird dieses Video erst nach einem Klick auf den Button über <code>youtube-nocookie.com</code> geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.
-        </p>
-        <button type="button" class="btn btn-primary" onclick="loadVideo('yt-container', 'pTMzfHBVNik', 'A€roSoul – Your Song (Elton John)')" style="margin-right: 0;">
-          Video laden (YouTube)
-        </button>
-      </div>
+      <button type="button" class="video-thumb" onclick="loadVideo('yt-container', 'pTMzfHBVNik', 'A€roSoul – Your Song (Elton John)')" aria-label="Video „Your Song“ von YouTube laden">
+        <img src="video-your-song.jpg" alt="A€roSoul – Your Song" width="1344" height="756" loading="lazy">
+      </button>
     </div>
+    <p class="video-note">Erst mit dem Klick wird das Video über youtube-nocookie.com geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.</p>
 
-    <p style="margin-top: 2.5rem;">Außerdem im Video – <em>Living for the City</em> von Stevie Wonder:</p>
-
-    <div class="video-wrapper" id="yt-container-2">
-      <div class="video-consent">
-        <strong>YouTube-Video: Living for the City</strong>
-        <p>
-          Zum Schutz Ihrer Privatsphäre wird dieses Video erst nach einem Klick auf den Button über <code>youtube-nocookie.com</code> geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.
-        </p>
-        <button type="button" class="btn btn-primary" onclick="loadVideo('yt-container-2', 'kmQpYo1wPpo', 'A€roSoul – Living for the City')" style="margin-right: 0;">
-          Video laden (YouTube)
-        </button>
-      </div>
-    </div>
-
-    <p style="margin-top: 2.5rem;">Und – <em>Have I Told You Lately</em> von Van Morrison:</p>
+    <p style="margin-top: 2.5rem;">Außerdem im Video – <em>Have I Told You Lately</em> von Van Morrison:</p>
 
     <div class="video-wrapper" id="yt-container-3">
-      <div class="video-consent">
-        <strong>YouTube-Video: Have I Told You Lately</strong>
-        <p>
-          Zum Schutz Ihrer Privatsphäre wird dieses Video erst nach einem Klick auf den Button über <code>youtube-nocookie.com</code> geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.
-        </p>
-        <button type="button" class="btn btn-primary" onclick="loadVideo('yt-container-3', '0C96WHN0tkc', 'A€roSoul – Have I Told You')" style="margin-right: 0;">
-          Video laden (YouTube)
-        </button>
-      </div>
+      <button type="button" class="video-thumb" onclick="loadVideo('yt-container-3', '0C96WHN0tkc', 'A€roSoul – Have I Told You Lately')" aria-label="Video „Have I Told You Lately“ von YouTube laden">
+        <img src="video-have-i-told-you.jpg" alt="A€roSoul – Have I Told You Lately" width="1344" height="756" loading="lazy">
+      </button>
     </div>
+    <p class="video-note">Erst mit dem Klick wird das Video über youtube-nocookie.com geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.</p>
+
+    <p style="margin-top: 2.5rem;">Und – <em>Living for the City</em>:</p>
+
+    <div class="video-wrapper" id="yt-container-2">
+      <button type="button" class="video-thumb" onclick="loadVideo('yt-container-2', 'kmQpYo1wPpo', 'A€roSoul – Living for the City')" aria-label="Video „Living for the City“ von YouTube laden">
+        <img src="video-living-for-the-city.jpg" alt="A€roSoul – Living for the City" width="1344" height="756" loading="lazy">
+      </button>
+    </div>
+    <p class="video-note">Erst mit dem Klick wird das Video über youtube-nocookie.com geladen. Dabei können Daten (z.&nbsp;B. Ihre IP-Adresse) an YouTube/Google übertragen werden.</p>
 
     <h3 class="sc-heading">Weitere Audio-Demos (SoundCloud)</h3>
     <p style="color: var(--text-muted); font-size: 0.95rem;">
@@ -519,7 +507,7 @@
       <p>Sie planen eine Veranstaltung und möchten unverbindlich anfragen, ob Ihr Wunschtermin noch frei ist?</p>
       <a class="contact-mail" href="mailto:aerosoulband@gmx.de">aerosoulband@gmx.de</a>
       <p style="color: var(--text-muted); font-size: 0.92rem;">
-        Einsatzgebiet: Bergisches Land / NRW und nach Absprache darüber hinaus.
+        Einsatzgebiet: Bergisches Land, Leverkusen, NRW und nach Absprache darüber hinaus.
       </p>
     </div>
   </section>
