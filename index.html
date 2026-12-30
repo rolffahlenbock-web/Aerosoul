@@ -393,6 +393,17 @@
     .video-thumb { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
     .video-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .video-note { font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem; }
+    @media (orientation: portrait) {
+      .hero {
+        min-height: 0;
+        padding-top: calc(56.25vw + 3rem);
+        padding-bottom: 3rem;
+        background:
+          linear-gradient(to bottom, rgba(13, 15, 18, 0.15) 0, rgba(13, 15, 18, 0.2) calc(48vw + 4rem), rgb(13, 15, 18) calc(56.25vw + 4rem)),
+          url("hero.jpg") center 4rem / 100% auto no-repeat,
+          #0d0f12;
+      }
+    }
   </style>
 </head>
 <body>
